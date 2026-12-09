@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.env*
+!.env.example
+data/
+*.db
+dist/
+*.egg-info/
+reviews/
+ehrs.toml
+ehrs.local.toml
+.vercel/
+local.just

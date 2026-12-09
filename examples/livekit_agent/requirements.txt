@@ -1,0 +1,7 @@
+# Not installed with the gateway. The gateway package does not depend on LiveKit.
+# The ~=1.8 line is the one the Agents MCP docs name (livekit-agents[mcp]~=1.8).
+# Add the [mcp] extra only if you attach the gateway's /mcp with MCPServerHTTP yourself.
+livekit-agents~=1.8
+livekit-api
+httpx>=0.27
+python-dotenv>=1.0

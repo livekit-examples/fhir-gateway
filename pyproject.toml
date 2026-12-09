@@ -1,0 +1,72 @@
+[project]
+name = "fhir-gateway"
+version = "0.1.0"
+description = "SMART on FHIR token gateway. The agent calls with a short-lived grant and never sees a FHIR token."
+readme = "README.md"
+requires-python = ">=3.14"
+license = "MIT"
+license-files = ["LICENSE", "src/aiofhir/LICENSE"]
+dependencies = [
+    "cryptography>=43",
+    "fastapi>=0.115",
+    "fastmcp>=4.2.6",
+    "fhirpathpy>=2.2,<3",
+    "httpx>=0.27",
+    "pyjwt>=2.10",
+    "pypdf>=6",
+    "redis>=5.2",
+    "uvicorn>=0.32",
+]
+
+[project.urls]
+Homepage = "https://github.com/livekit-examples/fhir-gateway"
+Issues = "https://github.com/livekit-examples/fhir-gateway/issues"
+Changelog = "https://github.com/livekit-examples/fhir-gateway/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "fakeredis[lua]>=2.26",
+    "mypy>=1.14",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+    "respx>=0.22",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# aiofhir 0.5.0 is vendored in src/aiofhir and ships in the same wheel.
+[tool.hatch.build.targets.wheel]
+packages = ["src/fhir_gateway", "src/aiofhir"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "G"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["aiofhir", "fhir_gateway", "tests"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+files = ["src", "tests"]
+mypy_path = "src"
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["respx", "respx.*"]
+ignore_missing_imports = true
+
+[tool.vercel]
+entrypoint = "vercel_app:app"

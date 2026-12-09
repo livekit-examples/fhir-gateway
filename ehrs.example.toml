@@ -1,0 +1,107 @@
+# EHRs a user can sign in to: a template. Copy it to ehrs.toml (gitignored), keep the
+# entries you use, and set your own client ids. A deployed gateway needs a list; a local
+# one (PUBLIC_BASE_URL on localhost) without one runs the built-in SMART Health IT
+# sandboxes (at the end of this file, commented out), which a list replaces. The gateway reads, in order: EHRS_TOML (this file's text, from
+# your platform's secrets), the file EHRS_FILE names, or ./ehrs.toml. See docs/ehrs.
+#
+# Each table is one EHR, named by its id (lowercase letters, digits, - and _). Only
+# fhir_base_url and client_id are required. Optional:
+#   name               shown in the picker; default: the id
+#   profile            generic, epic, cerner; default generic
+#   scope              default: the chart reads (below)
+#   fhir_version       r4 or r5; default r4, used by the FHIRPath fallback
+#   launch             standalone (default), or ehr for an app the EHR opens with a
+#                      launch; ehr entries are matched by iss and never in the picker
+#   enabled            false turns the EHR off without removing it
+#   client_secret_env  the NAME of the variable holding the client secret. The EHR is
+#                      disabled until it's set. Without it, the gateway reads
+#                      EHR_<ID>_CLIENT_SECRET (id uppercased, - as _) if set, and
+#                      otherwise treats the EHR as a public client.
+# Never put a secret in this file.
+#
+# A top-level `default = "<id>"` picks the EHR used when /auth/start gets no `ehr`;
+# without it, that's the first entry that isn't launch = "ehr".
+#
+# All EHRs share the gateway's SMART_REDIRECT_URI, so register that URL with each one.
+#
+# `scope` replaces the scopes requested at sign-in, exactly as listed. Use it when the
+# EHR refuses a sign-in over a scope its app wasn't granted (athena answers
+# access_denied, "Policy evaluation failed"). A read whose scope is left out returns
+# not_permitted. Without `scope`, an EHR gets the default, which is this list (an
+# entry with launch = "ehr" gets "launch" instead of "launch/patient"):
+#
+# scope = [
+#   "launch/patient", "openid", "fhirUser", "offline_access",
+#   "patient/Patient.read",
+#   "patient/AllergyIntolerance.read",
+#   "patient/Condition.read",
+#   "patient/MedicationRequest.read",
+#   "patient/MedicationStatement.read",
+#   "patient/Medication.read",
+#   "patient/Observation.read",
+#   "patient/DiagnosticReport.read",
+#   "patient/Binary.read",
+#   "patient/Encounter.read",
+#   "patient/Appointment.read",
+#   "patient/Immunization.read",
+#   "patient/Procedure.read",
+#   "patient/CarePlan.read",
+#   "patient/CareTeam.read",
+#   "patient/Practitioner.read",
+#   "patient/PractitionerRole.read",
+#   "patient/Organization.read",
+# ]
+
+# Epic's public sandbox (fhir.epic.com). Sign in as a sandbox test patient, for
+# example fhircamila / epicepic1. A public client; for a confidential one, set
+# EHR_EPIC_SANDBOX_PATIENT_CLIENT_SECRET. See docs/ehrs/epic.md.
+[epic-sandbox-patient]
+name = "Epic (sandbox) - Patient Auth"
+fhir_base_url = "https://fhir.epic.com/interconnect-fhir-oauth/api/FHIR/R4"
+client_id = "your-epic-client-id"
+profile = "epic"
+
+# athenahealth's preview (sandbox) environment. A confidential "Web" app, so it names
+# its secret: disabled until ATHENA_CLIENT_SECRET is set. See docs/ehrs/athena.md.
+[athena-sandbox-patient]
+name = "athenahealth (sandbox) - Patient Auth"
+fhir_base_url = "https://api.preview.platform.athenahealth.com/fhir/r4"
+client_id = "your-athena-client-id"
+client_secret_env = "ATHENA_CLIENT_SECRET"
+
+# athenahealth's preview environment, clinician app launched from inside athenaOne.
+# Matched by iss, never in the picker. Disabled until ATHENA_PROVIDER_CLIENT_SECRET is set.
+[athena-sandbox-provider]
+name = "athenahealth (sandbox) - Provider Launch"
+fhir_base_url = "https://api.preview.platform.athenahealth.com/fhir/r4"
+client_id = "your-athena-provider-client-id"
+client_secret_env = "ATHENA_PROVIDER_CLIENT_SECRET"
+launch = "ehr"
+
+
+# The built-in sandboxes, which this list replaces. Uncomment them to keep them.
+#
+# The public SMART Health IT launcher. It accepts any client id and redirect URI.
+# Its URL encodes the launch options; https://launch.smarthealthit.org builds others.
+#
+# Shows patient login and the approval screen. The login lists only these patients:
+#   Herschel Greenfelder  c86c400e-ff88-a1e3-2e23-caa4d8311f47
+#   Reyna Ziemann         76d2fa2d-66a6-4823-8dab-52cd70822844
+# [smarthealthit]
+# name = "SMART Health IT launcher"
+# fhir_base_url = "https://launch.smarthealthit.org/v/r4/sim/WzMsIjc2ZDJmYTJkLTY2YTYtNDgyMy04ZGFiLTUyY2Q3MDgyMjg0NCxjODZjNDAwZS1mZjg4LWExZTMtMmUyMy1jYWE0ZDgzMTFmNDciLCIiLCJBVVRPIiwwLDAsMCwiIiwiIiwiIiwiIiwiIiwiIiwiIiwwLDEsIiJd/fhir"
+# client_id = "fhir-gateway-sandbox"
+#
+# Preselects one synthetic patient and skips both screens, so sign-in needs no browser.
+# [smarthealthit-auto]
+# name = "SMART Health IT launcher (one test patient, no sign-in screens)"
+# fhir_base_url = "https://launch.smarthealthit.org/v/r4/sim/WzMsIjdlNDQ1MzNjLWQ5OTYtNDQ3Mi1hMWQzLWM3M2E2MjdmMmFmNyIsIiIsIkFVVE8iLDEsMSwwLCIiLCIiLCIiLCIiLCIiLCIiLCIiLDAsMSwiIl0/fhir"
+# client_id = "fhir-gateway-sandbox"
+#
+# The launcher's simulated Provider EHR Launch, for testing a clinician app without an
+# EHR. Only used when an app forwards a launch from this exact iss; never in the picker.
+# [smarthealthit-ehr-launch]
+# name = "SMART Health IT launcher (EHR launch)"
+# fhir_base_url = "https://launch.smarthealthit.org/v/r4/fhir"
+# client_id = "fhir-gateway-clinician"
+# launch = "ehr"

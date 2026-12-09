@@ -1,0 +1,30 @@
+# Local production-shaped stack: the gateway with Redis as its token store.
+# Copy .env.example to .env and set the secrets before `docker compose up --build`.
+services:
+  gateway:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    # EHRs: set EHRS_TOML in .env, or mount a list (the file must exist, or Docker
+    # creates a directory in its place). With PUBLIC_BASE_URL on localhost and neither,
+    # the built-in SMART Health IT sandboxes stand in:
+    # volumes:
+    #   - ./ehrs.toml:/app/ehrs.toml:ro
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    # Append-only file, so tokens survive a Redis restart.
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis-data:/data
+
+volumes:
+  redis-data:

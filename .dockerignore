@@ -1,0 +1,14 @@
+.git
+.venv
+.pytest_cache
+.mypy_cache
+.ruff_cache
+tests
+data
+.env
+.env.*
+ehrs.toml
+ehrs.local.toml
+**/__pycache__
+*.md
+!README.md

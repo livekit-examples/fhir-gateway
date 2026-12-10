@@ -515,7 +515,7 @@ requires-dist = [
     { name = "cryptography", specifier = ">=43" },
     { name = "fastapi", specifier = ">=0.115" },
     { name = "fastmcp", specifier = ">=4.2.6" },
-    { name = "fhirpathpy", specifier = ">=2.2,<3" },
+    { name = "fhirpathpy", specifier = ">=2.2,<4" },
     { name = "httpx", specifier = ">=0.27" },
     { name = "pyjwt", specifier = ">=2.10" },
     { name = "pypdf", specifier = ">=6" },
@@ -535,15 +535,15 @@ dev = [
 
 [[package]]
 name = "fhirpathpy"
-version = "2.2.4"
+version = "3.0.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "antlr4-python3-runtime" },
     { name = "python-dateutil" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f6/8a/d606a7bf9a8ef16898d28a252b99c214d5bcec68a34d5b68ab6f222f3bf5/fhirpathpy-2.2.4.tar.gz", hash = "sha256:ff592994edb7a30fd499e1462f3f7ec6d83568df58487e9d522ead2f7a85ffdb", size = 218241, upload-time = "2026-08-25T18:29:18.487Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/70/03/3880d1fea0f2cf2d4b4763a05a9c1dd42b3e7a8713f03b0d3d6300602014/fhirpathpy-3.0.1.tar.gz", hash = "sha256:a1063d6072566cc23d4baa613cb469de8d61afb15aa5b44d86f5c90125fcac35", size = 221277, upload-time = "2026-12-03T15:39:03.641Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8c/9a/d0ff5aae5cf5b688f300b5b21c604bfbfd23feee4451de5f980a0773a5c5/fhirpathpy-2.2.4-py3-none-any.whl", hash = "sha256:5ea363963598a9c8c23425b6594986dc8c8e33600656b70639e088f0c62c355d", size = 232572, upload-time = "2026-08-25T18:29:17.299Z" },
+    { url = "https://files.pythonhosted.org/packages/ab/18/4728d85baab329deba7fc8c4af6f88586b833c662dc51fc54f4d2f01382b/fhirpathpy-3.0.1-py3-none-any.whl", hash = "sha256:52f7042c27a467b828c927fd438a513d96e553ad3e7bc4eea5ca81396bdc74a7", size = 235648, upload-time = "2026-12-03T15:39:02.556Z" },
 ]
 
 [[package]]

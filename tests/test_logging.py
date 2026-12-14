@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import traceback
 from collections.abc import Iterator, Mapping
 from datetime import UTC, datetime, timedelta
 
@@ -48,6 +49,53 @@ def test_debug_reaches_the_gateway_even_when_uvicorn_has_handlers() -> None:
     # Other libraries stay at INFO, and httpx never logs Authorization headers.
     assert logging.getLogger().level == logging.INFO
     assert logging.getLogger("httpx").level == logging.WARNING
+
+
+class _PlatformHandler(logging.Handler):
+    """A host runtime's handler: the bare message, plus a traceback it builds from
+    exc_info itself, ignoring formatters and exc_text."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.lines: list[str] = []
+
+    def emit(self, record: logging.LogRecord) -> None:
+        message = record.getMessage()
+        if record.exc_info:
+            message += "\n" + "".join(traceback.format_exception(*record.exc_info))
+        self.lines.append(message)
+
+
+@pytest.mark.usefixtures("restore_logging")
+def test_an_existing_root_handler_is_reused_not_duplicated() -> None:
+    # Some hosting runtimes put their own handler on the root logger. A second
+    # handler would print every line twice.
+    platform = _PlatformHandler()
+    logging.getLogger().handlers[:] = [platform]
+    configure_logging("INFO")
+    configure_logging("INFO")
+
+    assert logging.getLogger().handlers == [platform]
+    assert any(isinstance(f, RedactingFilter) for f in platform.filters)
+    logging.getLogger("fhir_gateway.test").info("one line")
+    assert platform.lines == ["one line"]
+
+
+@pytest.mark.usefixtures("restore_logging")
+def test_a_reused_handler_gets_redacted_tracebacks() -> None:
+    platform = _PlatformHandler()
+    logging.getLogger().handlers[:] = [platform]
+    configure_logging("INFO")
+    try:
+        raise RuntimeError(f"upstream said Bearer {ACCESS} for Patient/{PATIENT}")
+    except RuntimeError:
+        logging.getLogger("fhir_gateway.test").exception("request failed")
+
+    [line] = platform.lines
+    assert line.startswith("request failed\nTraceback")
+    assert "RuntimeError" in line and "Patient/[id]" in line
+    assert ACCESS not in line
+    assert PATIENT not in line
 
 
 async def test_debug_logs_requests_without_query_strings(

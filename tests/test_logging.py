@@ -52,7 +52,7 @@ def test_debug_reaches_the_gateway_even_when_uvicorn_has_handlers() -> None:
 
 
 class _PlatformHandler(logging.Handler):
-    """Like Vercel's VCLogHandler: the bare message, plus a traceback it builds from
+    """A host runtime's handler: the bare message, plus a traceback it builds from
     exc_info itself, ignoring formatters and exc_text."""
 
     def __init__(self) -> None:
@@ -68,7 +68,7 @@ class _PlatformHandler(logging.Handler):
 
 @pytest.mark.usefixtures("restore_logging")
 def test_an_existing_root_handler_is_reused_not_duplicated() -> None:
-    # On Vercel the runtime puts its own handler on the root logger. A second
+    # Some hosting runtimes put their own handler on the root logger. A second
     # handler would print every line twice.
     platform = _PlatformHandler()
     logging.getLogger().handlers[:] = [platform]

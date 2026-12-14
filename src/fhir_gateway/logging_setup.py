@@ -3,15 +3,15 @@
 Uvicorn installs handlers only on its own loggers, so with an empty root logger
 the gateway adds its own handler there; without it, INFO and DEBUG lines from
 the gateway and aiofhir would be dropped. If the root logger already has
-handlers (Vercel's runtime installs one that sends each record to the platform
-with its level and request), the gateway reuses them instead, so lines aren't
-printed twice. Those handlers may format tracebacks from exc_info themselves,
-skipping the redacted exc_text, so for them the redacted traceback is folded
-into the message. LOG_LEVEL sets the `fhir_gateway` and
-`aiofhir` loggers. Other libraries stay at INFO (at most), so DEBUG doesn't
-flood the output. httpx and httpcore stay at WARNING: at DEBUG they log the
-Authorization header. aiofhir's RedactingFilter is on every handler as a
-backstop; the gateway still never logs tokens, grants, or patient ids itself.
+handlers (some hosting runtimes install their own before importing the app),
+the gateway reuses them instead, so lines aren't printed twice. Those handlers
+may format tracebacks from exc_info themselves, skipping the redacted exc_text,
+so for them the redacted traceback is folded into the message. LOG_LEVEL sets
+the `fhir_gateway` and `aiofhir` loggers. Other libraries stay at INFO (at
+most), so DEBUG doesn't flood the output. httpx and httpcore stay at WARNING:
+at DEBUG they log the Authorization header. aiofhir's RedactingFilter is on
+every handler as a backstop; the gateway still never logs tokens, grants, or
+patient ids itself.
 """
 
 from __future__ import annotations

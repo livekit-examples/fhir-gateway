@@ -9,7 +9,7 @@ The EHRs users can sign in to are a TOML list, usually `ehrs.toml`. It's gitigno
 
 Each user's sign-in remembers its EHR, so every read, refresh, and disconnect goes to the right one.
 
-**Vendor guides:** [Epic](epic.md), [athenahealth](athena.md). Any other SMART on FHIR server works with the generic setup below. To update the list on Vercel, see [Changing the list](#changing-the-list).
+**Vendor guides:** [Epic](epic.md), [athenahealth](athena.md), [Haste Health](haste.md). Any other SMART on FHIR server works with the generic setup below. To update the list on Vercel, see [Changing the list](#changing-the-list).
 
 ## The file
 

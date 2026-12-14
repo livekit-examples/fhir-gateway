@@ -1,6 +1,6 @@
 # Testing
 
-How to test the gateway: offline, against the public [SMART Health IT launcher](https://launch.smarthealthit.org) (no account needed, synthetic patients, built in: the gateway uses it when no EHR list is configured), and against your own EHR. The steps work for any EHR; the launcher is the default because it needs no registration. Vendor-specific sandbox steps are in [Epic](ehrs/epic.md#test-in-the-sandbox) and [athenahealth](ehrs/athena.md#test-in-the-sandbox).
+How to test the gateway: offline, against the public [SMART Health IT launcher](https://launch.smarthealthit.org) (no account needed, synthetic patients, built in: the gateway uses it when no EHR list is configured), and against your own EHR. The steps work for any EHR; the launcher is the default because it needs no registration. Vendor-specific sandbox steps are in [Epic](ehrs/epic.md#test-in-the-sandbox) [athenahealth](ehrs/athena.md#test-in-the-sandbox), and [Haste Health](ehrs/haste.md#test-in-the-sandbox).
 
 ## Offline
 

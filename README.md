@@ -136,6 +136,7 @@ Any FHIR R4 server that supports SMART on FHIR can be added in `ehrs.toml` ([exa
 | [SMART Health IT launcher](https://docs.smarthealthit.org/) | ✓ | ✓ (simulated) | Tested end to end | [testing](docs/testing.md) |
 | [Epic](https://fhir.epic.com/) | ✓ | Configurable | Tested in the sandbox; report documents need DiagnosticReport.Read, care plans aren't supported yet | [epic](docs/ehrs/epic.md) |
 | [athenahealth](https://docs.athenahealth.com/api/guides/overview) | Configured | Configured | Sandbox clients registered, not yet tested; appointments likely unsupported | [athena](docs/ehrs/athena.md) |
+| [Haste Health](https://haste.health/docs/auth/authentication/smart_on_fhir) | Configurable | Configurable | Untested; `patient/` scope enforcement unconfirmed | [haste](docs/ehrs/haste.md) |
 | [Oracle Health (Cerner)](https://docs.oracle.com/en/industries/health/millennium-platform-apis/mfrap/r4_overview.html) | Profile available | Profile available | Untested | [ehrs](docs/ehrs/README.md) |
 
 Names link to each vendor's API docs. "Tested" means signed in and read live data. Gaps for each EHR are listed in its guide.
@@ -259,6 +260,7 @@ Several apps can share one deployment or each run their own: see [docs/integrati
 | [docs/ehrs](docs/ehrs/README.md) | Connecting EHRs: `ehrs.toml`, the picker, secrets, and EHR launch for clinician apps |
 | [docs/ehrs/epic.md](docs/ehrs/epic.md) | Epic: registering the app, the APIs to select, sandbox testing |
 | [docs/ehrs/athena.md](docs/ehrs/athena.md) | athenahealth: registering the app, endpoints, sandbox testing, known gaps |
+| [docs/ehrs/haste.md](docs/ehrs/haste.md) | Haste Health: registering the client application, patient sign-in, sandbox testing, known gaps |
 | [docs/livekit-agents.md](docs/livekit-agents.md) | Calling the gateway from a LiveKit voice agent |
 | [docs/testing.md](docs/testing.md) | Live testing, the token store, and troubleshooting |
 | [ROADMAP.md](ROADMAP.md) | Planned work, such as managing EHRs without a config file |
